@@ -169,6 +169,7 @@ kbd{background:var(--surface-2); border:1px solid var(--border-strong); border-b
 
 /* ═══ أوضاع عامة بتتغيّر من الشريط ═══ */
 html[data-contrast="high"]{
+  background:#000000;
   --bg:#000000; --surface:#0B0B0B; --surface-2:#161616;
   --ink:#FFFFFF; --ink-2:#FFFFFF; --ink-soft:#E6E6E6;
   --brand:#7FD4FF; --brand-deep:#A9E4FF; --copper:#FFD24D; --copper-deep:#FFE28A;
@@ -177,6 +178,7 @@ html[data-contrast="high"]{
   --tint-brand:#0A2230; --tint-warm:#1A1200; --captions-bg:#000000; --scan-bg:#1A1A00;
   --shadow:none; --shadow-lg:none;
 }
+html[data-contrast="high"] body,html[data-contrast="high"] main,html[data-contrast="high"] .wrap{background:#000000;color:#FFFFFF}
 html[data-contrast="high"] .card, html[data-contrast="high"] .sec{border-width:2px}
 html[data-contrast="high"] .btn{border-width:2px}
 html[data-contrast="high"] a{color:#A9E4FF}
