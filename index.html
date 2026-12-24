@@ -74,6 +74,7 @@ header.app{background:var(--surface); border-bottom:1px solid var(--border); pos
 .chip .g{color:var(--brand)}
 
 main{padding:1.25rem 0 3rem; min-height:60vh}
+main:focus,main:focus-visible{outline:none}
 footer.app{border-top:1px solid var(--border); padding:1.25rem 1rem; color:var(--ink-soft); font-size:.82rem}
 footer.app .wrap{display:flex; gap:.75rem; flex-wrap:wrap; align-items:center}
 
@@ -161,7 +162,7 @@ dialog h2{margin-top:0}
 kbd{background:var(--surface-2); border:1px solid var(--border-strong); border-bottom-width:2px; border-radius:6px; padding:.05rem .35rem; font-size:.85em; font-family:ui-monospace,monospace}
 
 /* ── تنبيه بصري ── */
-.toast{position:fixed; inset-inline:1rem; bottom:1rem; z-index:120; background:var(--ink); color:var(--on-brand); padding:.8rem 1rem; border-radius:var(--radius-sm); font-weight:700; box-shadow:var(--shadow-lg); max-width:32rem; margin-inline:auto}
+.toast{position:fixed; inset-inline-start:1rem; bottom:1rem; z-index:120; background:var(--ink); color:var(--on-brand); padding:.55rem .85rem; border-radius:10px; font-weight:700; font-size:.9rem; box-shadow:var(--shadow-lg); max-width:min(26rem, calc(100% - 2rem)); pointer-events:none}
 .toast[hidden]{display:none}
 
 /* ═══ أوضاع عامة بتتغيّر من الشريط ═══ */
