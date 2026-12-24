@@ -299,6 +299,7 @@ html[data-zoom="on"] .wrap{max-width:52rem}
     </a>
     <span class="chip" id="profileChip" hidden><span class="g" aria-hidden="true">◆</span><span id="profileChipText"></span></span>
     <span class="spacer"></span>
+    <button class="btn btn-sm" id="btnSwitchUser" type="button">تغيير المستخدم</button>
     <button class="btn btn-sm" id="btnSwitchProfile" type="button">تغيير الملف</button>
     <button class="btn btn-sm btn-ghost" id="btnHelp" type="button">مساعدة</button>
   </div>
@@ -902,6 +903,7 @@ window.ATA_PROFILES = [
     $('#btnStopRead')?.addEventListener('click', () => stopSpeak());
     $('#btnScan')?.addEventListener('click', () => { S.settings.scan ? scanStop() : scanStart(); });
     $('#btnHelp')?.addEventListener('click', () => $('#helpDlg').showModal());
+    $('#btnSwitchUser')?.addEventListener('click', () => { S.userId=''; localStorage.removeItem('ata.user'); go('signin'); });
     $('#btnSwitchProfile')?.addEventListener('click', () => { S.view = 'profile'; history.pushState(null,'','#/profile'); render(); });
     $('#homeLink')?.addEventListener('click', e => { e.preventDefault(); go(S.userId ? 'home' : (S.profileId ? 'signin' : 'profile')); });
     $$('[data-close-dialog]').forEach(b => b.addEventListener('click', () => {
@@ -1319,6 +1321,8 @@ window.ATA_PROFILES = [
       const u = U();
       if (u) saveProgress(u.id, l.id, r => { r.quiz = Math.max(r.quiz || 0, score); });
       window.announce('خلصت الاختبار. نتيجتك ' + num(score) + ' من ' + num(total));
+      const again = $('#quizBody [data-quiz-again]');
+      if (again) again.addEventListener('click', () => { LV().qIndex = 0; LV().quizScore = 0; LV().answered = false; renderQuiz(l); });
       return;
     }
     const q = l.questions[i];
@@ -1336,6 +1340,9 @@ window.ATA_PROFILES = [
       <p class="fb" id="qFb" aria-live="polite"></p>`;
     window.announce('سؤال ' + num(i+1) + ': ' + q.q);
     if (P().audio.autoRead) window.speak(q.q + '. ' + opts.join('. '));
+    $$('#quizBody .opt').forEach(b => b.addEventListener('click', () => answer(+b.dataset.opt)));
+    const rq = $('#quizBody [data-read-q]'); if (rq) rq.addEventListener('click', () => window.speak(q.q + '. ' + q.options.join('. ')));
+    const hb = $('#quizBody [data-hint]'); if (hb) hb.addEventListener('click', () => { const fb2 = $('#qFb'); if (fb2) fb2.textContent = 'تلميح: ' + q.hint; window.announce('تلميح: ' + q.hint); });
   }
 
   function answer(idx) {
