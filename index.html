@@ -779,6 +779,7 @@ window.ATA_PROFILES = [
 
   async function seedIfEmpty() {
     const existing = await DB.all('users');
+    for (const l of window.ATA_DATA.lessons) await DB.put('lessons', l);
     if (existing.length) { await loadAll(); return; }
     for (const u of window.ATA_DATA.users) await DB.put('users', u);
     for (const l of window.ATA_DATA.lessons) await DB.put('lessons', l);
