@@ -28,6 +28,7 @@
   --ink:#16213A; --ink-2:#22304C; --ink-soft:#4B5768;
   --brand:#1E6E8C; --brand-deep:#14536A; --copper:#B87333; --copper-deep:#7E4A17;
   --ok:#2F7A55; --ok-bg:#EAF4EE; --bad:#9B2C2C; --bad-bg:#FBEDED;
+  --tint-brand:#EAF2F6; --tint-warm:#FDF6EC; --captions-bg:#FFFDF2; --scan-bg:#FFF3E4;
   --border:#DDD6C7; --border-strong:#C6BDA9; --focus:#8A3B00;
   --on-brand:#FFFFFF;
   --radius:14px; --radius-sm:10px; --radius-pill:999px;
@@ -107,10 +108,11 @@ footer.app .wrap{display:flex; gap:.75rem; flex-wrap:wrap; align-items:center}
 
 /* ── شريط الوصول (ثابت) ── */
 .a11ybar{background:var(--surface-2); border-bottom:1px solid var(--border)}
-.a11ybar .wrap{display:flex; align-items:center; gap:.5rem; flex-wrap:wrap; padding:.5rem 1rem}
+.a11ybar .wrap{display:flex; align-items:center; gap:.5rem; flex-wrap:wrap; row-gap:.4rem; padding:.5rem 1rem}
 .a11ybar .lbl{font-size:.78rem; font-weight:800; color:var(--ink-2)}
 .a11ybar .sep{width:1px; height:1.6rem; background:var(--border-strong)}
 .a11ybar .btn{background:var(--surface)}
+.a11ybar #ttsStatus{flex:1 1 100%; text-align:start; font-size:.78rem; color:var(--ink-soft); margin:0}
 .a11ybar .size-val{font-variant-numeric:tabular-nums; min-width:3.2rem; text-align:center; font-size:.8rem; font-weight:800}
 
 /* ── اختيار الملف ── */
@@ -123,26 +125,26 @@ footer.app .wrap{display:flex; gap:.75rem; flex-wrap:wrap; align-items:center}
 .pick-card .name{font-weight:900; font-size:1.1rem; margin:0}
 .pick-card .tag{font-size:.8rem; color:var(--copper-deep); font-weight:800}
 .pick-card .sum{font-size:.88rem; color:var(--ink-soft); margin-top:.5rem}
-.pick-card[aria-pressed="true"]{border-color:var(--brand); background:#EAF2F6}
+.pick-card[aria-pressed="true"]{border-color:var(--brand); background:var(--tint-brand)}
 
 /* ── الدرس ── */
 .lesson-head{display:flex; gap:1rem; align-items:flex-start; flex-wrap:wrap}
 .lesson-head h1{margin-bottom:.25rem}
 .sec{border:1px solid var(--border); border-radius:var(--radius); background:var(--surface); padding:1.1rem 1.25rem; margin-top:.9rem}
 .sec h2{font-size:1.15rem; margin-bottom:.4rem}
-.sec.done{border-color:var(--brand); background:#EEF5F8}
+.sec.done{border-color:var(--brand); background:var(--tint-brand)}
 .sec .row{display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.75rem}
 .q{list-style:none; padding:0; margin:0}
 .q li{margin-bottom:.5rem}
 .opt{display:flex; align-items:center; gap:.6rem; width:100%; text-align:start; background:var(--surface); border:1.5px solid var(--border); border-radius:var(--radius-sm); padding:.7rem .9rem; cursor:pointer; min-height:var(--tap)}
 .opt:hover{border-color:var(--brand)}
-.opt[aria-pressed="true"]{border-color:var(--brand); background:#EAF2F6}
-.opt.ok{border-color:#1E7A4B; background:#EAF6EF}
-.opt.no{border-color:#9B2C2C; background:#FBECEC}
+.opt[aria-pressed="true"]{border-color:var(--brand); background:var(--tint-brand)}
+.opt.ok{border-color:var(--ok); background:var(--ok-bg)}
+.opt.no{border-color:var(--bad); background:var(--bad-bg)}
 .fb{font-weight:700; margin-top:.5rem}
 
 /* ── المساعد ── */
-.assist{border:1.5px solid var(--brand); border-radius:var(--radius); background:#EDF4F8; padding:1rem 1.1rem}
+.assist{border:1.5px solid var(--brand); border-radius:var(--radius); background:var(--tint-brand); padding:1rem 1.1rem}
 .assist h2{font-size:1.05rem; margin-bottom:.5rem; display:flex; align-items:center; gap:.45rem}
 .log{list-style:none; margin:.6rem 0 0; padding:0; max-height:16rem; overflow:auto}
 .log li{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-sm); padding:.6rem .8rem; margin-bottom:.5rem}
@@ -172,6 +174,7 @@ html[data-contrast="high"]{
   --brand:#7FD4FF; --brand-deep:#A9E4FF; --copper:#FFD24D; --copper-deep:#FFE28A;
   --border:#FFFFFF; --border-strong:#FFFFFF; --focus:#FFD400; --on-brand:#000000;
   --ok:#8CF0B4; --bad:#FF9B9B; --ok-bg:#0E1F16; --bad-bg:#26100F;
+  --tint-brand:#0A2230; --tint-warm:#1A1200; --captions-bg:#000000; --scan-bg:#1A1A00;
   --shadow:none; --shadow-lg:none;
 }
 html[data-contrast="high"] .card, html[data-contrast="high"] .sec{border-width:2px}
@@ -207,11 +210,11 @@ html[data-profile="motor"]{--tap:4rem}
 html[data-profile="motor"] .btn{min-height:var(--tap); padding:.9rem 1.4rem; font-size:1.05rem}
 html[data-profile="motor"] .opt{min-height:4.5rem}
 html[data-profile="motor"] .btn,html[data-profile="motor"] .opt,html[data-profile="motor"] a{scroll-margin:6rem}
-.scan-target{outline:6px solid var(--copper)!important; outline-offset:4px; background:#FFF3E4!important; position:relative}
+.scan-target{outline:6px solid var(--copper)!important; outline-offset:4px; background:var(--scan-bg)!important; position:relative}
 html[data-contrast="high"] .scan-target{outline-color:#FFD400!important; background:#1A1A00!important}
 
 /* ═══ ٤. صمم: ترجمة بصرية ═══ */
-.captions{border:2px solid var(--ink); border-radius:var(--radius-sm); background:#FFFDF2; color:#16213A; padding:.7rem .9rem; font-weight:700; margin:.75rem 0}
+.captions{border:2px solid var(--ink); border-radius:var(--radius-sm); background:var(--captions-bg); color:#16213A; padding:.7rem .9rem; font-weight:700; margin:.75rem 0}
 html[data-contrast="high"] .captions{background:#000; color:#FFF; border-color:#FFF}
 .signslot{border:2px dashed var(--border-strong); border-radius:var(--radius-sm); padding:1rem; text-align:center; color:var(--ink-soft); background:var(--surface-2)}
 .signslot strong{display:block; color:var(--ink); margin-bottom:.25rem}
@@ -231,13 +234,13 @@ html[data-profile="adhd"] .focus-hide{display:none!important}
 /* ═══ ٧. توحد: جدول مرئي ═══ */
 .schedule{display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1rem}
 .schedule .st{display:flex; align-items:center; gap:.4rem; border:1.5px solid var(--border-strong); border-radius:var(--radius-pill); padding:.35rem .8rem; font-size:.85rem; font-weight:700; background:var(--surface)}
-.schedule .st.on{border-color:var(--brand); background:#E7F0F5; color:var(--brand-deep)}
+.schedule .st.on{border-color:var(--brand); background:var(--tint-brand); color:var(--brand-deep)}
 .schedule .st .n{width:1.4rem; height:1.4rem; border-radius:50%; background:var(--surface-2); display:grid; place-items:center; font-size:.75rem}
 
 /* ═══ ٨. نطق: لوحة ردود ═══ */
 .aac{display:grid; grid-template-columns:repeat(auto-fill,minmax(9rem,1fr)); gap:.6rem}
 .aac button{min-height:3.5rem; border-radius:var(--radius-sm); border:2px solid var(--brand); background:var(--surface); font-weight:800; cursor:pointer; padding:.5rem}
-.aac button:hover{background:#E7F0F5}
+.aac button:hover{background:var(--tint-brand)}
 .aac-out{min-height:3rem; border:2px dashed var(--border-strong); border-radius:var(--radius-sm); padding:.7rem .9rem; font-weight:800; background:var(--surface)}
 
 /* ═══ ٩. ذهنية: خطوة واحدة ═══ */
@@ -261,7 +264,7 @@ html[data-profile="dyscalculia"] .num{letter-spacing:.18em; font-size:1.25em}
 table.places th,table.places td{text-align:center; border:1px solid var(--border-strong); font-family:var(--font-num)}
 
 /* ═══ ١٢. إجهاد: تنفّس الجلسة ═══ */
-.pace{border:2px solid var(--copper); border-radius:var(--radius); background:#FDF6EC; padding:1rem; margin-bottom:1rem}
+.pace{border:2px solid var(--copper); border-radius:var(--radius); background:var(--tint-warm); padding:1rem; margin-bottom:1rem}
 html[data-contrast="high"] .pace{background:#1A1200; border-color:#FFD24D}
 .restcard{text-align:center; padding:2rem 1rem}
 
@@ -317,6 +320,7 @@ html[data-zoom="on"] .wrap{max-width:52rem}
     <button class="btn btn-sm" id="btnReadPage" type="button">اقرأ الصفحة</button>
     <button class="btn btn-sm" id="btnStopRead" type="button">إيقاف القراءة</button>
     <button class="btn btn-sm" id="btnScan" type="button" aria-pressed="false">مفتاح واحد</button>
+    <button class="btn btn-sm" id="btnZoom" type="button" aria-pressed="false">تكبير</button>
     <span class="sep" aria-hidden="true"></span>
     <span class="lbl" id="ttsStatus" aria-live="polite"></span>
   </div>
@@ -496,11 +500,11 @@ window.ATA_PROFILES = [
     content:'full', features:['magnifier','hugeTargets','thickBorders']
   },
   {
-    id:'motor', name:'إعاقة حركية', glyph:'⬢', tag:'مفتاح واحد وكيبورد وصوت',
-    summary:'مسح تلقائي على الأزرار بمفتاح واحد، كيبورد كامل، أهداف كبيرة، وأوامر صوتية.',
+    id:'motor', name:'إعاقة حركية', glyph:'⬢', tag:'مفتاح واحد وكيبورد',
+    summary:'مسح تلقائي على الأزرار بمفتاح واحد، كيبورد كامل، وأهداف كبيرة على كل شاشة.',
     status:'real', theme:{ scale:1.2, density:'airy', contrast:'normal', motion:'calm', font:'cairo' },
     nav:'scan', audio:{ autoRead:false, rate:0.95, transcript:false, muted:false },
-    content:'full', features:['singleSwitch','hugeTargets','keyboardOnly','voiceControl']
+    content:'full', features:['singleSwitch','hugeTargets','keyboardOnly']
   },
   {
     id:'deaf', name:'أصم وضعيف سمع', glyph:'◍', tag:'نص وترجمة وإشارات بصرية',
@@ -545,11 +549,11 @@ window.ATA_PROFILES = [
     content:'simplified', features:['icons','oneStep','readAloud']
   },
   {
-    id:'deafblind', name:'صمم وبكم', glyph:'◈', tag:'برايل واهتزاز',
-    summary:'نص جاهز لسطر برايل، اهتزاز عند التنبيه، تباين عالي، ومن غير أي معلومة صوتية بس.',
+    id:'deafblind', name:'صمم وبكم', glyph:'◈', tag:'برايل وتباين عالي',
+    summary:'نص جاهز لسطر برايل، تباين عالي، وأهداف كبيرة، ومن غير أي معلومة صوتية بس.',
     status:'real', theme:{ scale:1.35, density:'airy', contrast:'high', motion:'none', font:'cairo' },
     nav:'standard', audio:{ autoRead:false, rate:0.95, transcript:true, muted:true },
-    content:'braille', features:['brailleText','haptics','hugeTargets']
+    content:'braille', features:['brailleText','hugeTargets']
   },
   {
     id:'dyscalculia', name:'ديسكالبوليا', glyph:'#', tag:'مساعد أرقام',
@@ -615,7 +619,7 @@ window.ATA_PROFILES = [
     box.textContent = '';
     clearTimeout(liveTimer);
     liveTimer = setTimeout(() => { box.textContent = msg; }, 60);
-    if (!assertive) toast(msg);
+    if (assertive) toast(msg);
   }
   let toastTimer;
   function toast(msg) {
@@ -706,6 +710,7 @@ window.ATA_PROFILES = [
     }
     const btnC = $('#btnContrast');
     if (btnC) btnC.setAttribute('aria-pressed', String(html.dataset.contrast === 'high'));
+    const bz = $('#btnZoom'); if (bz) bz.setAttribute('aria-pressed', String(!!S.settings.zoom));
     const btnS = $('#btnScan');
     if (btnS) btnS.setAttribute('aria-pressed', String(S.settings.scan));
     $('#sizeVal').textContent = fmt(S.settings.scale) + '٪';
@@ -899,6 +904,11 @@ window.ATA_PROFILES = [
     $('#btnContrast')?.addEventListener('click', () => {
       S.settings.contrast = !S.settings.contrast; applyProfile();
       announce(S.settings.contrast ? 'تباين عالي شغّال' : 'تباين عادي');
+    });
+    $('#btnZoom')?.addEventListener('click', () => {
+      S.settings.zoom = !S.settings.zoom; applyProfile();
+      $('#btnZoom').setAttribute('aria-pressed', String(S.settings.zoom));
+      announce(S.settings.zoom ? 'تكبير ١٧٥ بالمئة شغّال' : 'رجعنا للحجم العادي');
     });
     $('#btnReadPage')?.addEventListener('click', () => speakPage());
     $('#btnStopRead')?.addEventListener('click', () => stopSpeak());
