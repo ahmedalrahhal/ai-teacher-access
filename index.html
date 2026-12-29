@@ -2274,9 +2274,9 @@ window.ATA_PROFILES = [
     const caps = (v.captions || []).map(c => `<li>${esc(c)}</li>`).join('');
     return `
       <figure class="vcard${wide ? ' wide' : ''}">
-        <video controls preload="none" playsinline poster="videos/${esc(v.id)}-poster.jpg"
+        <video controls preload="none" playsinline poster="videos/${esc(v.id)}-poster.jpg?v=2"
                width="800" height="500" aria-label="${esc(v.title)}">
-          <source src="videos/${esc(v.id)}.mp4" type="video/mp4">
+          <source src="videos/${esc(v.id)}.mp4?v=2" type="video/mp4">
         </video>
         <figcaption class="vbody">
           <h3><span class="vnum" aria-hidden="true">${esc(v.n)}</span>${esc(v.title)}</h3>
