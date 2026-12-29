@@ -810,14 +810,17 @@ html[data-profile="motor"] .talk-fab{min-height:70px; padding:0 22px; font-size:
 .talk-close{min-width:48px; min-height:48px; border-radius:12px; background:rgba(255,255,255,.12);
   border:2px solid rgba(255,255,255,.5); color:#fff; font-size:20px; font-weight:900; cursor:pointer}
 .talk-mid{display:grid; place-items:center; gap:1rem; padding:1rem 0}
-.ptt{width:168px; height:168px; border-radius:50%; border:3px solid rgba(255,255,255,.6);
+.ptt{width:180px; height:180px; border-radius:50%; border:3px solid rgba(255,255,255,.6);
   background:radial-gradient(circle at 50% 40%, #1D4ED8, #0B1729 75%); color:#fff;
-  font:inherit; font-weight:900; font-size:1.05rem; cursor:pointer;
+  font:inherit; font-weight:900; font-size:1rem; line-height:1.2; cursor:pointer;
   box-shadow:0 30px 70px -30px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.25);
-  display:grid; place-items:center; gap:.3rem}
-.ptt small{display:block; font-size:.78rem; font-weight:800; color:rgba(255,255,255,.8)}
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:.1rem; padding:0 .7rem; text-align:center}
+.ptt > span[aria-hidden]{font-size:1.45rem; line-height:1}
+.ptt small{display:block; font-size:.7rem; font-weight:800; color:rgba(255,255,255,.85); line-height:1.1}
 .ptt.is-listening{border-color:#FBBF24; box-shadow:0 0 0 10px rgba(251,191,36,.18), 0 30px 70px -30px rgba(0,0,0,.9)}
-html[data-profile="motor"] .ptt{width:200px; height:200px; font-size:1.15rem}
+html[data-profile="motor"] .ptt{width:210px; height:210px; font-size:1.1rem}
+@media (max-width:380px){ .ptt{width:164px; height:164px} .ptt > span[aria-hidden]{font-size:1.25rem} }
 .talk-state{margin:0; text-align:center; font-size:.95rem; font-weight:800; color:rgba(255,255,255,.9); min-height:1.6em}
 .talk-log{width:100%; max-width:44rem; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.16);
   border-radius:16px; padding:.85rem .95rem; font-size:.95rem; line-height:1.75; min-height:5.5rem; color:#fff}
@@ -842,6 +845,8 @@ html[data-profile="motor"] .aim-bar .btn{min-height:56px}
 html[data-contrast="high"] .sheet-box{background:#000; color:#fff}
 html[data-contrast="high"] .sheet textarea{background:#000; color:#fff; border-color:#fff}
 html[data-contrast="high"] .opt-btn{background:#000; color:#fff; border-color:#fff}
+
+body.has-fab #main{padding-bottom:104px}
 
 </style>
 </head>
@@ -3265,7 +3270,8 @@ window.ATA_PROFILES = [
       document.documentElement.dataset.profile !== 'standard';
     var onStudentSide = /#\/(home|lesson)/.test(location.hash || '') || hasProfile;
     var fab = document.getElementById('talkFab');
-    if (!onStudentSide) { if (fab) fab.remove(); return; }
+    if (!onStudentSide) { if (fab) fab.remove(); document.body.classList.remove('has-fab'); return; }
+    document.body.classList.add('has-fab');
     if (fab) return;
     fab = el('button', 'talk-fab', '<span aria-hidden="true">🎙️</span><span>كلّم المساعد</span>');
     fab.id = 'talkFab';
