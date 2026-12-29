@@ -1,0 +1,50 @@
+/* ── الهيدر: سطر واحد مضبوط، وأهداف كبيرة بس مش بتاكل الشاشة ──
+   الأرقام بالبكسل عن قصد: مقياس الملف (زي إعاقة حركية) بيكبّر النص
+   في المحتوى، لكن الهيدر بيفضل في سطر واحد طول الوقت. */
+header.app .app-bar{flex-wrap:nowrap; align-items:center; gap:.4rem}
+header.app .mark{flex:0 0 auto}
+header.app .mark .badge{width:2.6rem; height:2.6rem}
+header.app .btn{min-height:56px; padding:0 14px; font-size:15px; line-height:1.15}
+header.app .chip{min-height:44px; padding:0 12px; font-size:14px}
+.mainnav a{min-height:48px; padding:0 12px; font-size:15px}
+html[data-profile="motor"] header.app .btn{min-height:64px; padding:0 16px; font-size:17px}
+html[data-profile="motor"] .mainnav a{min-height:56px; font-size:16px; padding:0 13px}
+html[data-profile="motor"] header.app .chip{min-height:48px; font-size:15px}
+html[data-profile="motor"] .a11ybar .btn{min-height:56px; padding:0 14px; font-size:15px}
+.a11ybar .btn{white-space:nowrap}
+html[data-profile="motor"] .a11ybar .size-val{font-size:15px}
+html[data-profile="blind"] header.app .btn{min-height:56px; font-size:15px}
+html[data-profile="blind"] .a11ybar .btn{min-height:52px; font-size:14px}
+
+/* قائمة الهيدر: على الموبايل الأزرار التلاتة بيدخلوا جواها */
+.hmenu{position:relative; order:6; flex:0 0 auto; display:none}
+.hmenu[hidden]{display:none!important}
+.hmenu summary{list-style:none; display:inline-flex; align-items:center; justify-content:center;
+  min-width:56px; min-height:56px; border-radius:14px; cursor:pointer;
+  background:var(--surface); border:2px solid var(--line-strong); color:var(--ink);
+  font-size:22px; font-weight:900; line-height:1}
+.hmenu summary::-webkit-details-marker{display:none}
+.hmenu[open] summary{background:var(--ink); border-color:var(--ink); color:#fff}
+.hmenu-panel{position:absolute; inset-inline-end:0; top:calc(100% + .5rem); z-index:90;
+  display:grid; gap:.4rem; min-width:15rem; padding:.45rem;
+  background:var(--surface); border:1px solid var(--line); border-radius:16px; box-shadow:var(--sh-3)}
+.hmenu-panel .btn{width:100%; justify-content:flex-start; min-height:56px; font-size:15px}
+html[data-profile="motor"] .hmenu-panel .btn{min-height:64px; font-size:17px}
+html[data-profile="motor"] .hmenu summary{min-width:64px; min-height:64px}
+html[data-contrast="high"] .hmenu summary{border-color:#FFFFFF}
+html[data-contrast="high"] .hmenu-panel{background:#000; border:2px solid #fff}
+html[data-contrast="high"] .hmenu-panel .btn{background:#000; color:#fff; border-color:#fff}
+
+@media (max-width:560px){
+  header.app .app-bar{padding:.45rem .6rem; gap:.35rem}
+  header.app .mark span{display:none}
+  header.app .mark .badge{width:2.5rem; height:2.5rem}
+  .hmenu{display:block}
+  .mainnav a{font-size:14px; padding:0 9px; min-height:44px}
+  header.app .chip{font-size:13px; padding:0 10px; min-height:40px}
+  html[data-profile="motor"] .mainnav a{font-size:15px; min-height:50px}
+  html[data-profile="motor"] header.app .chip{font-size:14px; min-height:44px}
+}
+@media (max-width:430px){
+  header.app .chip{display:none}
+}
