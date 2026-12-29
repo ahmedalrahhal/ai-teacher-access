@@ -846,6 +846,12 @@ html[data-contrast="high"] .sheet textarea{background:#000; color:#fff; border-c
 html[data-contrast="high"] .opt-btn{background:#000; color:#fff; border-color:#fff}
 
 
+/* أهداف كبيرة في شاشة المساعد على ملف الإعاقة الحركية */
+html[data-profile="motor"] .talk-close{min-width:60px; min-height:60px; font-size:24px}
+html[data-profile="motor"] .talk-fallback input{min-height:64px; font-size:1.05rem}
+html[data-profile="motor"] .talk-row .btn{min-height:64px; font-size:1.05rem}
+html[data-profile="motor"] .talk-aim-bar .btn{min-height:60px}
+
 </style>
 </head>
 <body>
@@ -3095,6 +3101,7 @@ window.ATA_PROFILES = [
     talk.hidden = false;
     document.documentElement.style.overflow = 'hidden';
     setupRecognition();
+    if (window.announce) { try { window.announce('شاشة المساعد الصوتي. اضغط الزرار واتكلم، أو اكتب سؤالك تحت.'); } catch (e) {} }
     var st = talk.querySelector('#talkState');
     if (talk.querySelector('#talkFallback').hidden) {
       st.textContent = 'اضغط الزرار واتكلم، أو اكتب سؤالك تحت.';

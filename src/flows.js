@@ -304,6 +304,7 @@
     talk.hidden = false;
     document.documentElement.style.overflow = 'hidden';
     setupRecognition();
+    if (window.announce) { try { window.announce('شاشة المساعد الصوتي. اضغط الزرار واتكلم، أو اكتب سؤالك تحت.'); } catch (e) {} }
     var st = talk.querySelector('#talkState');
     if (talk.querySelector('#talkFallback').hidden) {
       st.textContent = 'اضغط الزرار واتكلم، أو اكتب سؤالك تحت.';
