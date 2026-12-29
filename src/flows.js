@@ -136,6 +136,10 @@
     document.documentElement.style.overflow = '';
   }
 
+  function sayStep(text) {
+    if (window.announce) { try { window.announce(text); } catch (e) {} }
+  }
+
   function renderOnb() {
     var body = onb.querySelector('.onb-body');
     var s = onbState;
@@ -163,6 +167,7 @@
         s.step = 2; renderOnb();
       });
       setTimeout(function () { ta.focus(); }, 60);
+      sayStep('الخطوة الأولى. احكيلنا بالكلام العادي إيه اللي بيحصل مع ابنك.');
       return;
     }
 
@@ -182,6 +187,7 @@
           renderOnb();
         });
       });
+      sayStep('الخطوة التانية. تلات أسئلة قصيرة: القراءة، والشاشة والحركة، والسمع والكلام.');
       body.querySelector('#onbBack').addEventListener('click', function () { s.step = 1; renderOnb(); });
       body.querySelector('#onbNext').addEventListener('click', function () { s.step = 3; renderOnb(); });
       return;
@@ -202,6 +208,7 @@
         }).join('') + '</div></div>' +
         '<div class="sheet-foot"><button class="btn" id="onbBack" type="button">رجوع</button>' +
         '<button class="btn btn-brand" id="onbNext" type="button">صح، جهّز المنصة</button></div>';
+      sayStep('فهمت إن الملف المناسب هو ' + nm[0] + '. لو مش مضبوط اختار من القائمة.');
       body.querySelectorAll('[data-p]').forEach(function (b) {
         b.addEventListener('click', function () { s.profile = b.dataset.p; renderOnb(); });
       });
@@ -217,6 +224,7 @@
           return '<li data-i="' + i + '"><span class="tick" aria-hidden="true">✓</span><span>' + x[0] + '</span></li>';
         }).join('') + '</ul>' +
         '<div class="sheet-foot"><button class="btn btn-brand" id="onbEnter" type="button" disabled>استنى ثانية…</button></div>';
+      sayStep('بنجهّز المنصة على مقاس ' + NAMES[s.profile][0] + ': الخط، والحجم، والتباين، وطريقة التنقل، والصوت، وشكل الدرس.');
       return;
     }
 
@@ -224,6 +232,7 @@
       '<div class="onb-read">المنصة جاهزة على ملف <b>' + NAMES[s.profile][0] + '</b>. ' +
       'الملف محفوظ على الجهاز ده، مفيش حساب على سيرفر، وتقدر تغيّره في أي وقت من فوق.</div>' +
       '<div class="sheet-foot"><button class="btn btn-brand" id="onbGo" type="button">ادخل للمنصة</button></div>';
+    sayStep('المنصة جاهزة على ملف ' + NAMES[s.profile][0] + '. الملف محفوظ على الجهاز ده، وتقدر تغيّره في أي وقت.');
     body.querySelector('#onbGo').addEventListener('click', function () {
       try {
         localStorage.setItem('ata.profile', s.profile);
