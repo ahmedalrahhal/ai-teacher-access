@@ -317,18 +317,14 @@ html[data-zoom="on"] .wrap{max-width:52rem}
   .a11ybar .more[hidden]{display:none}
   .a11ybar .more{display:contents}
   .a11ybar #ttsStatus{display:none}
-  .hero3d{padding:1.1rem .9rem 1.1rem; border-radius:22px; gap:.5rem}
+  .hero3d{border-radius:20px}
   .hero-copy h1{font-size:1.5rem; margin:.35rem 0}
   .hero-lede{font-size:.9rem; margin-bottom:.7rem}
   .hero-cta .btn{min-height:2.6rem; padding:.4rem .85rem; font-size:.88rem}
   .hero-facts li{font-size:.7rem; padding:.24rem .5rem}
   .hero-facts li:nth-child(4){display:none}
-  .stage{height:9.6rem; perspective:800px}
-  .slab{padding:.5rem .55rem; border-radius:14px}
-  .slab strong{font-size:.8rem}
-  .s-lab{inset-inline-start:4%; top:0; width:min(11rem,58%)}
-  .s-quiz{inset-inline-start:18%; top:26%; width:min(11.5rem,62%)}
-  .s-aud{display:none}
+  .stage{display:none}
+  .hero3d{padding:1.15rem 1rem 1.2rem; gap:.35rem}
   .pick{grid-template-columns:1fr}
   .vcard video{max-height:52vh}
 }
