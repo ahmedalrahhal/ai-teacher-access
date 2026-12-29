@@ -639,9 +639,59 @@ html[data-zoom="on"] .wrap{max-width:52rem}
   .card,.pick-card,.btn{transition:none!important}
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   شاشة الافتتاح: العلامة + المسرح ثلاثي الأبعاد، بتختفي مرة واحدة
+   في الجلسة. الحاجة الوحيدة اللي بتتحرك هي التلاشي نفسه.
+   ═══════════════════════════════════════════════════════════════ */
+#splash{
+  position:fixed; inset:0; z-index:400; overflow:hidden;
+  display:grid; place-items:center;
+  background:#071224; color:#fff;
+  opacity:1; transition:opacity 380ms ease-out;
+  contain:layout paint style;
+}
+#splash.out{opacity:0; pointer-events:none}
+/* المسرح: نفس شيدر الهيرو، بس من غير هوامش ولا حواف */
+#splash .splash-gl{
+  position:absolute; inset:0; display:block;
+  margin:0; padding:0; border-radius:0; box-shadow:none;
+  background:linear-gradient(160deg,#081120 0%, #0B1729 50%, #12294A 100%);
+  grid-template-columns:none; gap:0;
+}
+#splash .splash-gl .gl{opacity:1}
+#splash .splash-inner{
+  position:relative; z-index:2; display:grid; justify-items:center; gap:.85rem;
+  padding:1.6rem; text-align:center; max-width:26rem;
+}
+#splash .splash-mark{
+  width:4.5rem; height:4.5rem; border-radius:1.3rem; display:grid; place-items:center;
+  background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 30px 70px -34px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.18);
+}
+#splash .splash-mark svg{width:2.7rem; height:2.7rem; color:#fff}
+#splash .splash-mark svg circle{fill:#FBBF24}
+#splash .splash-name{
+  margin:0; font-size:1.65rem; font-weight:900; color:#fff; letter-spacing:.01em; line-height:1.1;
+}
+#splash .splash-tag{
+  margin:0; font-size:.93rem; font-weight:700; color:rgba(255,255,255,.80); line-height:1.6;
+}
+@media (max-width:720px){
+  #splash .splash-name{font-size:1.45rem}
+  #splash .splash-mark{width:4rem; height:4rem; border-radius:1.15rem}
+  #splash .splash-mark svg{width:2.4rem; height:2.4rem}
+  #splash .splash-tag{font-size:.88rem}
+}
+/* حركة أقل: مفيش تلاشي ولا أي انتقال */
+html[data-motion="none"] #splash{transition:none}
+@media (prefers-reduced-motion:reduce){ #splash{transition:none} }
+/* تباين عالي: خلفية سودا صريحة */
+html[data-contrast="high"] #splash{background:#000000}
+
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><div class="splash-gl hero3d"></div><div class="splash-inner"><div class="splash-mark"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="16" fill="currentColor" opacity=".14"/><path d="M18 42V26a8 8 0 0 1 8-8h4" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="42" cy="38" r="5" fill="#FBBF24"/><path d="M26 46h12" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></div><p class="splash-name">AI Teacher</p><p class="splash-tag">منصة تعليمية لكل طفل — بسيطة وواضحة</p></div></div>
 <a class="skip" href="#main">تخطَّ إلى المحتوى الأساسي</a>
 
 <header class="app" role="banner">
@@ -2404,9 +2454,15 @@ window.ATA_PROFILES = [
       col += vec3(0.05, 0.32, 0.45) * blob(uv, p2, 0.78) * 0.70;
       col += vec3(0.10, 0.20, 0.42) * blob(uv, p3, 0.66) * 0.55;
       col += vec3(0.20, 0.42, 0.75) * blob(uv, p4, 0.55) * 0.35;
-      float sp = fract(sin(dot(floor(uv * 34.0), vec2(12.9898, 78.233))) * 43758.5453);
+      vec2 g = uv * (u_res.y * 0.2);
+      vec2 cell = floor(g);
+      vec2 f = fract(g) - 0.5;
+      vec3 hp = fract(vec3(cell.x, cell.y, cell.x) * vec3(0.1031, 0.1030, 0.0973));
+      hp += dot(hp, hp.yzx + 33.33);
+      float sp = fract((hp.x + hp.y) * hp.z);
       float tw = 0.5 + 0.5 * sin(u_t * 1.6 + sp * 40.0);
-      col += step(0.991, sp) * (0.35 + 0.25 * tw) * 0.5;
+      float star = step(0.982, sp) * smoothstep(0.42, 0.05, length(f));
+      col += vec3(0.80, 0.88, 1.0) * star * (0.28 + 0.18 * tw);
       float vig = smoothstep(1.25, 0.25, length(uv - vec2(asp * 0.5, 0.5)));
       col *= mix(0.72, 1.06, vig);
       gl_FragColor = vec4(col, 1.0);
@@ -2482,6 +2538,52 @@ window.ATA_PROFILES = [
   }
   document.addEventListener('DOMContentLoaded', init);
   window.__glInit = init;
+})();
+
+</script>
+<script>
+/* شاشة الافتتاح: مرة واحدة في الجلسة، مفيش مؤقت غير التلاشي،
+   وأي لمسة أو زرار بيخطيها فورًا. مخفية عن قارئ الشاشة. */
+(function () {
+  'use strict';
+  var KEY = 'ata.splash.v1';
+  var el = document.getElementById('splash');
+  if (!el) return;
+
+  var seen = false;
+  try { seen = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (seen) { if (el.parentNode) el.parentNode.removeChild(el); return; }
+  try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+
+  var root = document.documentElement;
+  var reduced = false;
+  try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  if (root.dataset.motion === 'none') reduced = true;
+
+  var done = false, timer = 0;
+
+  function remove() { if (el.parentNode) el.parentNode.removeChild(el); }
+
+  function finish() {
+    if (done) return;
+    done = true;
+    clearTimeout(timer);
+    window.removeEventListener('keydown', onKey, true);
+    window.removeEventListener('pointerdown', onSkip, true);
+    el.classList.add('out');
+    if (reduced) { remove(); return; }
+    setTimeout(remove, 420);
+  }
+
+  function onKey() { finish(); }
+  function onSkip() { finish(); }
+
+  window.addEventListener('keydown', onKey, true);
+  window.addEventListener('pointerdown', onSkip, true);
+
+  /* حركة عادية: ثبات قصير وبعدها تلاشي (حوالي ١.٥ ثانية إجمالًا).
+     حركة أقل: ثبات أقصر بكتير وبعدها إزالة فورية من غير تلاشي. */
+  timer = setTimeout(finish, reduced ? 350 : 1050);
 })();
 
 </script>

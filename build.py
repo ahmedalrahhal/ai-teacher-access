@@ -46,7 +46,7 @@ must("url('fonts/cairo-ar.woff2')" in html and "url('fonts/cairo-latin.woff2')" 
 report.append('fonts split into fonts/*.woff2 (2 files)')
 
 # ── ٢. طبقة التصميم ──
-css = read(os.path.join(SRC, 'design.css'))
+css = read(os.path.join(SRC, 'design.css')) + '\n' + read(os.path.join(SRC, 'splash.css'))
 must('</style>' in html, 'no </style>')
 html = html.replace('</style>', css + '\n</style>', 1)
 report.append('design.css appended (%d bytes)' % len(css))
@@ -95,6 +95,26 @@ html = html.replace(old_scroll,
   "const rb = scan.el.getBoundingClientRect(); if (rb.top < 8 || rb.bottom > (window.innerHeight - 8)) scan.el.scrollIntoView({ block:'nearest', behavior:'auto' });", 1)
 report.append('scroll hijack removed (scan no longer auto-starts or recentres)')
 
+# ── ٥د. شاشة الافتتاح ──
+splash_html = (
+    '<div id="splash" aria-hidden="true">'
+    '<div class="splash-gl hero3d"></div>'
+    '<div class="splash-inner">'
+    '<div class="splash-mark">'
+    '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">'
+    '<rect width="64" height="64" rx="16" fill="currentColor" opacity=".14"/>'
+    '<path d="M18 42V26a8 8 0 0 1 8-8h4" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round"/>'
+    '<circle cx="42" cy="38" r="5" fill="#FBBF24"/>'
+    '<path d="M26 46h12" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>'
+    '</svg></div>'
+    '<p class="splash-name">AI Teacher</p>'
+    '<p class="splash-tag">\u0645\u0646\u0635\u0629 \u062a\u0639\u0644\u064a\u0645\u064a\u0629 \u0644\u0643\u0644 \u0637\u0641\u0644 \u2014 \u0628\u0633\u064a\u0637\u0629 \u0648\u0648\u0627\u0636\u062d\u0629</p>'
+    '</div></div>'
+)
+must('<body>' in html, 'no <body>')
+html = html.replace('<body>', '<body>\n' + splash_html, 1)
+report.append('splash markup added')
+
 # ── ٦. بريلود لخط العربي ──
 html = html.replace('<title>', '<link rel="preload" href="fonts/cairo-ar.woff2" as="font" type="font/woff2" crossorigin>\n<title>', 1)
 report.append('font preload added')
@@ -109,8 +129,9 @@ else:
     report.append('WARNING: src/videos.json missing (videos section will be empty)')
 app = read(os.path.join(SRC, 'app3d.js'))
 gljs = read(os.path.join(SRC, 'gl.js'))
-block = ('<script>window.ATA_VIDEOS = %s;</script>\n<script>\n%s\n</script>\n<script>\n%s\n</script>\n' %
-         (json.dumps(vids, ensure_ascii=False), app, gljs))
+splash_js = read(os.path.join(SRC, 'splash.js'))
+block = ('<script>window.ATA_VIDEOS = %s;</script>\n<script>\n%s\n</script>\n<script>\n%s\n</script>\n<script>\n%s\n</script>\n' %
+         (json.dumps(vids, ensure_ascii=False), app, gljs, splash_js))
 must('</body>' in html, 'no </body>')
 html = html.replace('</body>', block + '</body>', 1)
 report.append('app3d.js injected (%d bytes)' % len(app))

@@ -29,9 +29,15 @@
       col += vec3(0.05, 0.32, 0.45) * blob(uv, p2, 0.78) * 0.70;
       col += vec3(0.10, 0.20, 0.42) * blob(uv, p3, 0.66) * 0.55;
       col += vec3(0.20, 0.42, 0.75) * blob(uv, p4, 0.55) * 0.35;
-      float sp = fract(sin(dot(floor(uv * 34.0), vec2(12.9898, 78.233))) * 43758.5453);
+      vec2 g = uv * (u_res.y * 0.2);
+      vec2 cell = floor(g);
+      vec2 f = fract(g) - 0.5;
+      vec3 hp = fract(vec3(cell.x, cell.y, cell.x) * vec3(0.1031, 0.1030, 0.0973));
+      hp += dot(hp, hp.yzx + 33.33);
+      float sp = fract((hp.x + hp.y) * hp.z);
       float tw = 0.5 + 0.5 * sin(u_t * 1.6 + sp * 40.0);
-      col += step(0.991, sp) * (0.35 + 0.25 * tw) * 0.5;
+      float star = step(0.982, sp) * smoothstep(0.42, 0.05, length(f));
+      col += vec3(0.80, 0.88, 1.0) * star * (0.28 + 0.18 * tw);
       float vig = smoothstep(1.25, 0.25, length(uv - vec2(asp * 0.5, 0.5)));
       col *= mix(0.72, 1.06, vig);
       gl_FragColor = vec4(col, 1.0);
