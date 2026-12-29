@@ -444,7 +444,8 @@
     document.querySelectorAll('.aim-target').forEach(function (n) { n.classList.remove('aim-target'); });
   }
   function aimClick(e) {
-    var t = e.target.closest && e.target.closest('#main p, #main li, #main h2, #main h3, #main .sec');
+    var t = e.target.closest && (e.target.closest('#main p, #main li, #main h2, #main h3') ||
+      e.target.closest('#main .sec, #main .card'));
     if (!t || !aim) return;
     e.preventDefault();
     e.stopPropagation();
@@ -476,15 +477,18 @@
     var hasProfile = !!document.documentElement.dataset.profile &&
       document.documentElement.dataset.profile !== 'standard';
     var onStudentSide = /#\/(home|lesson)/.test(location.hash || '') || hasProfile;
-    var fab = document.getElementById('talkFab');
-    if (!onStudentSide) { if (fab) fab.remove(); document.body.classList.remove('has-fab'); return; }
-    document.body.classList.add('has-fab');
-    if (fab) return;
-    fab = el('button', 'talk-fab', '<span aria-hidden="true">🎙️</span><span>كلّم المساعد</span>');
-    fab.id = 'talkFab';
-    fab.type = 'button';
-    fab.addEventListener('click', openTalk);
-    document.body.appendChild(fab);
+    var main = document.getElementById('main');
+    var bar = document.getElementById('talkBar');
+    if (!onStudentSide || !main) { if (bar) bar.remove(); return; }
+    if (bar) return;
+    bar = el('div', 'talk-bar');
+    bar.id = 'talkBar';
+    var btn = el('button', 'btn btn-brand', '<span aria-hidden="true">🎙️</span><span>كلّم المساعد</span>');
+    btn.id = 'talkFab';
+    btn.type = 'button';
+    btn.addEventListener('click', openTalk);
+    bar.appendChild(btn);
+    main.insertBefore(bar, main.firstChild);
   }
 
   function refresh() { addCta(); addFab(); }

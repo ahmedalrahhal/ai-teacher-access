@@ -794,12 +794,11 @@ html[data-profile="motor"] .sheet-foot .btn{min-height:64px}
 .setup-list li.done{color:var(--ink)}
 .setup-list li.done .tick{background:#0B6B52; border-color:#0B6B52; color:#fff}
 
-/* زر المساعد الصوتي */
-.talk-fab{position:fixed; inset-inline-start:14px; bottom:calc(14px + env(safe-area-inset-bottom));
-  z-index:300; display:inline-flex; align-items:center; gap:.5rem; padding:0 18px; min-height:58px;
-  border-radius:999px; border:2px solid #0B1729; background:#0B1729; color:#fff;
-  font:inherit; font-weight:900; font-size:.95rem; cursor:pointer; box-shadow:0 18px 40px -18px rgba(11,23,41,.9)}
-html[data-profile="motor"] .talk-fab{min-height:70px; padding:0 22px; font-size:1.05rem}
+/* زر المساعد الصوتي: في مسار الصفحة، مش عايم فوق الكروت */
+.talk-bar{display:flex; margin:0 0 1.1rem}
+.talk-bar .btn{flex:1 1 auto; min-height:58px; font-size:1rem; font-weight:900;
+  display:inline-flex; align-items:center; justify-content:center; gap:.5rem}
+html[data-profile="motor"] .talk-bar .btn{min-height:70px; font-size:1.05rem}
 
 /* شاشة المساعد */
 .talk{position:fixed; inset:0; z-index:600; background:#081120; color:#fff; display:grid;
@@ -846,7 +845,6 @@ html[data-contrast="high"] .sheet-box{background:#000; color:#fff}
 html[data-contrast="high"] .sheet textarea{background:#000; color:#fff; border-color:#fff}
 html[data-contrast="high"] .opt-btn{background:#000; color:#fff; border-color:#fff}
 
-body.has-fab #main{padding-bottom:104px}
 
 </style>
 </head>
@@ -3237,7 +3235,8 @@ window.ATA_PROFILES = [
     document.querySelectorAll('.aim-target').forEach(function (n) { n.classList.remove('aim-target'); });
   }
   function aimClick(e) {
-    var t = e.target.closest && e.target.closest('#main p, #main li, #main h2, #main h3, #main .sec');
+    var t = e.target.closest && (e.target.closest('#main p, #main li, #main h2, #main h3') ||
+      e.target.closest('#main .sec, #main .card'));
     if (!t || !aim) return;
     e.preventDefault();
     e.stopPropagation();
@@ -3269,15 +3268,18 @@ window.ATA_PROFILES = [
     var hasProfile = !!document.documentElement.dataset.profile &&
       document.documentElement.dataset.profile !== 'standard';
     var onStudentSide = /#\/(home|lesson)/.test(location.hash || '') || hasProfile;
-    var fab = document.getElementById('talkFab');
-    if (!onStudentSide) { if (fab) fab.remove(); document.body.classList.remove('has-fab'); return; }
-    document.body.classList.add('has-fab');
-    if (fab) return;
-    fab = el('button', 'talk-fab', '<span aria-hidden="true">🎙️</span><span>كلّم المساعد</span>');
-    fab.id = 'talkFab';
-    fab.type = 'button';
-    fab.addEventListener('click', openTalk);
-    document.body.appendChild(fab);
+    var main = document.getElementById('main');
+    var bar = document.getElementById('talkBar');
+    if (!onStudentSide || !main) { if (bar) bar.remove(); return; }
+    if (bar) return;
+    bar = el('div', 'talk-bar');
+    bar.id = 'talkBar';
+    var btn = el('button', 'btn btn-brand', '<span aria-hidden="true">🎙️</span><span>كلّم المساعد</span>');
+    btn.id = 'talkFab';
+    btn.type = 'button';
+    btn.addEventListener('click', openTalk);
+    bar.appendChild(btn);
+    main.insertBefore(bar, main.firstChild);
   }
 
   function refresh() { addCta(); addFab(); }
