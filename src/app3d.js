@@ -267,6 +267,7 @@
   window.afterRender = function () {
     if (typeof prevAfter === 'function') prevAfter();
     syncNav();
+    if (window.__glInit) window.__glInit();
     bindTilt();
     bindReveal();
     const main = $('#main');

@@ -97,8 +97,9 @@ if os.path.exists(vp):
 else:
     report.append('WARNING: src/videos.json missing (videos section will be empty)')
 app = read(os.path.join(SRC, 'app3d.js'))
-block = ('<script>window.ATA_VIDEOS = %s;</script>\n<script>\n%s\n</script>\n' %
-         (json.dumps(vids, ensure_ascii=False), app))
+gljs = read(os.path.join(SRC, 'gl.js'))
+block = ('<script>window.ATA_VIDEOS = %s;</script>\n<script>\n%s\n</script>\n<script>\n%s\n</script>\n' %
+         (json.dumps(vids, ensure_ascii=False), app, gljs))
 must('</body>' in html, 'no </body>')
 html = html.replace('</body>', block + '</body>', 1)
 report.append('app3d.js injected (%d bytes)' % len(app))
