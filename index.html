@@ -1150,7 +1150,7 @@ window.ATA_PROFILES = [
   const S = {
     profileId: localStorage.getItem('ata.profile') || '',
     userId: localStorage.getItem('ata.user') || '',
-    settings: JSON.parse(localStorage.getItem('ata.settings') || 'null') || { scale:100, contrast:false, scan:false, ruler:false, zoom:false },
+    settings: (function(){ const d = JSON.parse(localStorage.getItem('ata.settings') || 'null') || { scale:100, contrast:false, scan:false, ruler:false, zoom:false }; d.scan = false; return d; })(),
     view: 'profile', params: {},
     db: null, users: [], lessons: [], progress: [], notes: [],
     tts: { on:false, utter:null, queue:[], idx:0, rate:1, voice:null, supported:'speechSynthesis' in window }
@@ -1393,7 +1393,7 @@ window.ATA_PROFILES = [
     scan.i = (scan.i + 1) % scan.items.length;
     scan.el = scan.items[scan.i];
     scan.el.classList.add('scan-target');
-    scan.el.scrollIntoView({ block:'center', behavior:'auto' });
+    const rb = scan.el.getBoundingClientRect(); if (rb.top < 8 || rb.bottom > (window.innerHeight - 8)) scan.el.scrollIntoView({ block:'nearest', behavior:'auto' });
     const label = scan.el.getAttribute('aria-label') || scan.el.textContent || scan.el.value || 'عنصر';
     announce('العنصر ' + fmt(scan.i + 1) + ' من ' + fmt(scan.items.length) + ': ' + label.trim().slice(0, 90));
     if (profile().audio.autoRead) speak(label.trim().slice(0, 90), { rate:1 });

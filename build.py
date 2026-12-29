@@ -84,6 +84,17 @@ must(oldc in html, 'chip text line not found')
 html = html.replace(oldc, "if (S.profileId) chipText.innerHTML = '<span>' + p.name + '</span><span class=\"chip-tag\"> — ' + p.tag + '</span>';", 1)
 report.append('chip split name/tag')
 
+# ── ٥ج. منع سحب الصفحة لوحدها: المسح مايشتغلش تلقائيًا ولا يسحب الشاشة ──
+old_settings = "settings: JSON.parse(localStorage.getItem('ata.settings') || 'null') || { scale:100, contrast:false, scan:false, ruler:false, zoom:false },"
+must(old_settings in html, 'settings line not found')
+html = html.replace(old_settings,
+  "settings: (function(){ const d = JSON.parse(localStorage.getItem('ata.settings') || 'null') || { scale:100, contrast:false, scan:false, ruler:false, zoom:false }; d.scan = false; return d; })(),", 1)
+old_scroll = "scan.el.scrollIntoView({ block:'center', behavior:'auto' });"
+must(old_scroll in html, 'scan scroll line not found')
+html = html.replace(old_scroll,
+  "const rb = scan.el.getBoundingClientRect(); if (rb.top < 8 || rb.bottom > (window.innerHeight - 8)) scan.el.scrollIntoView({ block:'nearest', behavior:'auto' });", 1)
+report.append('scroll hijack removed (scan no longer auto-starts or recentres)')
+
 # ── ٦. بريلود لخط العربي ──
 html = html.replace('<title>', '<link rel="preload" href="fonts/cairo-ar.woff2" as="font" type="font/woff2" crossorigin>\n<title>', 1)
 report.append('font preload added')
