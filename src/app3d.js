@@ -87,7 +87,7 @@
     return `
       <figure class="vcard${wide ? ' wide' : ''}">
         <video controls preload="none" playsinline poster="videos/${esc(v.id)}-poster.jpg"
-               width="1024" height="640" aria-label="${esc(v.title)}">
+               width="800" height="500" aria-label="${esc(v.title)}">
           <source src="videos/${esc(v.id)}.mp4" type="video/mp4">
         </video>
         <figcaption class="vbody">
