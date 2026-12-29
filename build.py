@@ -46,7 +46,7 @@ must("url('fonts/cairo-ar.woff2')" in html and "url('fonts/cairo-latin.woff2')" 
 report.append('fonts split into fonts/*.woff2 (2 files)')
 
 # ── ٢. طبقة التصميم ──
-css = read(os.path.join(SRC, 'design.css')) + '\n' + read(os.path.join(SRC, 'splash.css')) + '\n' + read(os.path.join(SRC, 'header.css'))
+css = read(os.path.join(SRC, 'design.css')) + '\n' + read(os.path.join(SRC, 'splash.css')) + '\n' + read(os.path.join(SRC, 'header.css')) + '\n' + read(os.path.join(SRC, 'flows.css'))
 must('</style>' in html, 'no </style>')
 html = html.replace('</style>', css + '\n</style>', 1)
 report.append('design.css appended (%d bytes)' % len(css))
@@ -129,7 +129,7 @@ else:
     report.append('WARNING: src/videos.json missing (videos section will be empty)')
 app = read(os.path.join(SRC, 'app3d.js'))
 gljs = read(os.path.join(SRC, 'gl.js'))
-splash_js = read(os.path.join(SRC, 'splash.js')) + '\n' + read(os.path.join(SRC, 'header.js'))
+splash_js = read(os.path.join(SRC, 'splash.js')) + '\n' + read(os.path.join(SRC, 'header.js')) + '\n' + read(os.path.join(SRC, 'flows.js'))
 block = ('<script>window.ATA_VIDEOS = %s;</script>\n<script>\n%s\n</script>\n<script>\n%s\n</script>\n<script>\n%s\n</script>\n' %
          (json.dumps(vids, ensure_ascii=False), app, gljs, splash_js))
 must('</body>' in html, 'no </body>')
